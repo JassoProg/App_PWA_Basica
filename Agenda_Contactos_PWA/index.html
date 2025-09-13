@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Agenda de Contactos</title>
+  <link rel="icon" type="image/png" sizes="150x150" href="windows11/Square150x150Logo.scale-100.png">
+  <link rel="icon" type="image/png" sizes="600x600" href="windows11/Square150x150Logo.scale-400.png">
+  <link rel="apple-touch-icon" sizes="150x150" href="windows11/Square150x150Logo.scale-100.png">
+  <link rel="apple-touch-icon" sizes="600x600" href="windows11/Square150x150Logo.scale-400.png">
+  <meta name="theme-color" content="#222">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="manifest" href="manifest.json" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="agenda-container">
+    <div class="agenda-header">
+      <h2 class="fw-bold mb-0">Agenda de Contactos</h2>
+      <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#modalAdd">Añadir</button>
+    </div>
+    <input type="text" class="form-control" id="searchInput" placeholder="Buscar">
+    <table class="table mb-0" id="contactsTable">
+      <thead>
+        <tr>
+          <th class="fw-bold">Nombre</th>
+          <th class="fw-bold">Teléfono</th>
+          <th class="fw-bold">Correo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+    <button class="close-btn" onclick="window.close()">&times;</button>
+  </div>
+
+  <div class="modal fade" id="modalAdd" tabindex="-1">
+    <div class="modal-dialog">
+      <form id="formAddContact" class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Añadir contacto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="text" id="name" class="form-control mb-2" placeholder="Nombre" required>
+          <input type="text" id="phone" class="form-control mb-2" placeholder="Teléfono" required>
+          <input type="email" id="email" class="form-control mb-2" placeholder="Correo" required>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.2.0/dexie.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="agenda.js"></script>
+</body>
+</html>
